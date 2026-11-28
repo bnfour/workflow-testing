@@ -1,7 +1,5 @@
 # 🚧 Test repo please ignore 🚧
 
-<!-- testing 123 -->
-
 >[!NOTE]
 >All quotes in this text are of "massive sarcasm quotes" kind.
 
@@ -15,7 +13,7 @@ This repo consists of two parts that mock different parts of actual mod projects
 ## "Mod solution"
 `Bnfour.WorkflowTesting.Proper.slnx` is a solution for the actual mod projects for a given repo. It has one project, `SomeAssembly`, that is a placeholder to an actual MelonLoader mod, and is published in releases.
 
-There's also `Bnfour.WorkflowTesting.Proper.Release.slnf` (note the f at the end) — a so called solution filter, which filters out the tests project from the release build. (Yes, I care.)
+There's also `Bnfour.WorkflowTesting.Proper.Release.slnf` (note the f at the end) — a so called solution filter created inside the workflow (.NET 11 magic!) — which omits the tests project from the release build. (Yes, I care.)
 
 ### The "app"
 `SomeAssembly` is a console app, not a classlib like mods it imitates — it's not really important, I just wanted something runnable.
@@ -30,7 +28,9 @@ Just there to add a step to the workflow. Not that any of my projects has good c
 ### Helper script
 Just some bash script that mocks other bash scripts that originally automated the stuff I did by hand to create a release asset .zip on my local machine.
 
-Basically, this pulls all the stuff to include in a release — built binaries, readmes, licenses — into one place and then archives all that to be used as a release asset. It also determines the release version based on previous tags. In actual projects, there are into smaller scripts/commands for neater job steps that are supposed to do one thing only (at least in my own understanding).
+Basically, this pulls all the stuff to include in a release — built binaries, readmes, licenses — into one place and then archives all that to be used as a release asset. It also determines the release version based on previous tags. In actual projects, it's split into smaller scripts/commands for neater job steps that are supposed to do one thing only. 
+
+This repo essentially keeps the ripoff of md-mods' `pack_release.sh` that predates Actions usage.
 
 ## "External dependency"
 `CompletelyExternal/Reference.csproj` is source for an "external" DLL that provides some utility for the actual app. It's here just so the repo is self-sufficient, and is never built directly. Instead, I'm supposed to provide the binary for runners "somehow". The solution I've come up with is to host it at non-disclosed URL, provided to runners as repo secret, so it's accessible to these only, but nowhere else.

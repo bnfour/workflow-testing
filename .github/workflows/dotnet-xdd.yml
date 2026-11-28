@@ -31,6 +31,8 @@ jobs:
       run: curl -u "runner:$PASS" "$URL" --output references.zip
     - name: Unpack external dependencies
       run: unzip references.zip -d references/
+    - name: Create solution filter
+      run: bash build-scripts/create-filter.sh
     - name: Restore NuGet dependencies
       run: dotnet restore
     - name: Debug build for testing
